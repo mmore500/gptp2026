@@ -50,7 +50,7 @@ Nodes, arranged in a toroidal lattice, begin with one of three randomly assigned
 Under this solver, nodes conflicting with neighbors probabilistically self-assign a new color.
 As another benefit, the number of remaining same-color conflicts provides an explicit measure of solution quality.
 
-Benchmark and profiling trials were replicated across 10 independent executions within a given job allocation from the Slurm workload manager (originally, Simple Linux Utility for Resource Management).
+Benchmark and profiling trials were replicated across 10 independent executions within a given job allocation.
 Within each replicate, performance metrics are reported as mean execution speed across processes; for QoS, median and maximum are reported.
 QoS experiments utilized Michigan State University's \texttt{lac} cluster, consisting of dual-socket nodes with 14-core Intel Xeon E5-2680 v4 CPUs @ 2.40 GHz (28 cores total) --- each socket acting as a distinct Non-Uniform Memory Access domain --- joined by InfiniBand interconnect.
 Hostnames and node configurations are recorded for each collected observation.
