@@ -324,8 +324,9 @@ def _(df_long, mpl, palette, pathlib, plt, sns, tp):
         plt.ticklabel_format(axis="y", style="sci", scilimits=(0, 0))
         _g.figure.set_size_inches(2.5, 1.3)
         # push the ylabel further left to make room for "1e5" without colliding
-        _ax.yaxis.labelpad += 2
-        _ax.yaxis.label.set_fontsize(_ax.yaxis.label.get_fontsize() * 0.65)
+        _ax.yaxis.labelpad += 5
+        # sized for 5.5pt on the page (publisher requires at least 5pt)
+        _ax.yaxis.label.set_fontsize(_ax.yaxis.label.get_fontsize() * 0.78)
         _offset_text = _ax.yaxis.get_offset_text()
         _offset_text.set_x(-0.32)
         # canvas shrunk 1.3/2 to enlarge other text on the page; hold this
@@ -371,7 +372,7 @@ def _(df_long, mpl, palette, pathlib, plt, sns, tp):
             loc="lower center",
             ncol=1,
             frameon=False,
-            fontsize="x-small",
+            fontsize=mpl.rcParams["font.size"] * 0.78,  # 5.5pt on page
             handlelength=0.6,
             handleheight=0.7,
             handletextpad=0.4,
@@ -389,7 +390,7 @@ def _(df_long, mpl, palette, pathlib, plt, sns, tp):
             loc="lower center",
             ncol=1,
             frameon=False,
-            fontsize="x-small",
+            fontsize=mpl.rcParams["font.size"] * 0.78,  # 5.5pt on page
             handlelength=1.0,
             handleheight=0.7,
         )
@@ -490,11 +491,9 @@ def _(data, mo, palette, pathlib, plt, scipy_stats, sns, tp):
         _offset_text = _ax.yaxis.get_offset_text()
         _offset_text.set_x(-0.2)
         # canvas shrunk from the original 2in to enlarge other text on the
-        # page; hold this element's on-page size constant by counter-scaling
-        # its font size against the original (pre-shrink) bbox height
-        _offset_text.set_fontsize(
-            _offset_text.get_fontsize() * 115.7 / 161.118
-        )
+        # page; counter-scale this element's font size so that it lands at
+        # 5.5pt on the page (publisher requires at least 5pt)
+        _offset_text.set_fontsize(_offset_text.get_fontsize() * 0.85)
         _ax.set_xticklabels(["lac\n220", "lac\n221"])
 
     _pivot2 = _data2.pivot(
